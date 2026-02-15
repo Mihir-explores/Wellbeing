@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotional Wellbeing - Wellbeing Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: white;
+            padding: 5rem 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .content-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 20px;
+        }
+
+        .intro-text {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+
+        .intro-text h2 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro-text p {
+            color: #4a5568;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pillar-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid #ff9a9e;
+        }
+
+        .pillar-card h3 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pillar-card p {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        .articles-section {
+            margin-top: 4rem;
+        }
+
+        .articles-section h2 {
+            color: #2d3748;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-content h3 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-meta {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-content p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: #ff9a9e;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 2rem 20px;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .pillars { grid-template-columns: 1fr; }
+            .articles-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="logo">🌟 Wellbeing Hub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#dimensions">Dimensions</a></li>
+                <li><a href="../index.html#articles">Articles</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>❤️ Emotional Wellbeing</h1>
+            <p>Understand, express, and balance your emotions with wisdom and grace</p>
+        </div>
+    </section>
+
+    <div class="content-section">
+        <div class="intro-text">
+            <h2>What is Emotional Wellbeing?</h2>
+            <p>Emotional wellbeing is about understanding, accepting, and effectively managing your emotional life. It's the ability to recognize what you're feeling, process emotions healthily, express yourself appropriately, and maintain emotional balance even during challenging times.</p>
+            
+            <p>Your emotions are messengers—they provide valuable information about your needs, values, and experiences. Emotional wellness doesn't mean being happy all the time or suppressing difficult feelings. Rather, it's about developing a healthy relationship with the full spectrum of human emotions, both pleasant and uncomfortable.</p>
+            
+            <p>When you cultivate emotional wellbeing, you develop resilience, deepen relationships, make better decisions, and experience greater life satisfaction. You learn to ride the waves of emotion without being overwhelmed, to express yourself authentically, and to recover from setbacks with grace and wisdom.</p>
+        </div>
+
+        <h2 style="text-align: center; color: #2d3748; margin-bottom: 2rem;">The Four Pillars of Emotional Health</h2>
+
+        <div class="pillars">
+            <div class="pillar-card">
+                <h3>🎭 Emotional Awareness</h3>
+                <p>Develop the ability to recognize and name your emotions as they arise. Emotional awareness—knowing what you're feeling and why—is the foundation of emotional intelligence. Practice tuning into your body's signals, identifying feeling states, and understanding the triggers and patterns in your emotional life.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>💬 Healthy Expression</h3>
+                <p>Learn to express your feelings in constructive ways. This includes communicating emotions clearly without blame, setting boundaries, asking for what you need, and processing difficult feelings through journaling, therapy, creative outlets, or trusted relationships. Suppression creates problems; healthy expression creates connection.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>🌊 Building Resilience</h3>
+                <p>Develop the capacity to navigate adversity, recover from setbacks, and adapt to change. Emotional resilience doesn't mean avoiding difficult emotions—it means having the tools to move through them without being consumed. Build resilience through self-compassion, support networks, and healthy coping strategies.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>😊 Cultivating Joy & Gratitude</h3>
+                <p>Actively nurture positive emotions through gratitude practices, savoring good moments, celebrating wins (big and small), and engaging in activities that bring you joy. While it's important to accept all emotions, deliberately cultivating positive ones enhances overall wellbeing and builds emotional reserves for tough times.</p>
+            </div>
+        </div>
+
+        <div class="articles-section">
+            <h2>Emotional Wellbeing Articles</h2>
+            <div class="articles-grid">
+                
+                <a href="../articles/emotional/understanding-emotions.html" class="article-card">
+                    <div class="article-image">💝</div>
+                    <div class="article-content">
+                        <h3>Understanding Your Emotions: A Practical Guide</h3>
+                        <div class="article-meta">11 min read · Emotional Health</div>
+                        <p>Learn to recognize, process, and balance your emotions for better mental health and stronger relationships. Discover practical tools for developing emotional intelligence and emotional resilience.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+                <a href="../articles/emotional/building-resilience.html" class="article-card">
+                    <div class="article-image">🌱</div>
+                    <div class="article-content">
+                        <h3>Building Emotional Resilience: Bounce Back Stronger</h3>
+                        <div class="article-meta">13 min read · Emotional Health</div>
+                        <p>Develop the mental and emotional strength to navigate life's challenges with grace. Learn research-backed strategies for building resilience, managing adversity, and emerging from difficulties with greater wisdom.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+                <a href="../articles/emotional/gratitude-practice.html" class="article-card">
+                    <div class="article-image">🙏</div>
+                    <div class="article-content">
+                        <h3>The Transformative Power of Gratitude</h3>
+                        <div class="article-meta">9 min read · Emotional Health</div>
+                        <p>Discover how a simple gratitude practice can transform your emotional wellbeing, relationships, and overall life satisfaction. Learn evidence-based gratitude exercises you can start today.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Wellbeing Hub | <a href="../index.html">Home</a> | <a href="../index.html#dimensions">All Dimensions</a></p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physical Wellbeing - Wellbeing Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            padding: 5rem 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .content-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 20px;
+        }
+
+        .intro-text {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+
+        .intro-text h2 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro-text p {
+            color: #4a5568;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pillar-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid #fa709a;
+        }
+
+        .pillar-card h3 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pillar-card p {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        .articles-section {
+            margin-top: 4rem;
+        }
+
+        .articles-section h2 {
+            color: #2d3748;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-content h3 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-meta {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-content p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: #fa709a;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 2rem 20px;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .pillars { grid-template-columns: 1fr; }
+            .articles-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="logo">🌟 Wellbeing Hub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#dimensions">Dimensions</a></li>
+                <li><a href="../index.html#articles">Articles</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>💪 Physical Wellbeing</h1>
+            <p>Nurture your body, build strength, and create lasting vitality</p>
+        </div>
+    </section>
+
+    <div class="content-section">
+        <div class="intro-text">
+            <h2>What is Physical Wellbeing?</h2>
+            <p>Physical wellbeing is the foundation of a vibrant, energetic life. It encompasses how you care for your body through movement, nutrition, rest, and preventive healthcare. When you prioritize physical health, you're not just adding years to your life—you're adding life to your years.</p>
+            
+            <p>Your body is an incredible machine that adapts and responds to how you treat it. By making conscious choices about exercise, food, sleep, and healthcare, you create a strong foundation that supports everything else you want to accomplish in life.</p>
+            
+            <p>Physical wellbeing isn't about achieving perfection or comparing yourself to others. It's about finding what works for your unique body, celebrating what you can do, and making gradual improvements that feel sustainable and joyful.</p>
+        </div>
+
+        <h2 style="text-align: center; color: #2d3748; margin-bottom: 2rem;">The Four Pillars of Physical Health</h2>
+
+        <div class="pillars">
+            <div class="pillar-card">
+                <h3>🏃 Movement & Exercise</h3>
+                <p>Regular physical activity strengthens your heart, builds muscles, improves flexibility, and boosts mood. Find activities you enjoy—whether it's dancing, hiking, yoga, or swimming—and make them a regular part of your life. Aim for at least 150 minutes of moderate activity per week.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>🥗 Nutrition & Hydration</h3>
+                <p>Fuel your body with whole, nutrient-dense foods that provide sustained energy. Focus on colorful fruits and vegetables, lean proteins, healthy fats, and whole grains. Stay hydrated by drinking plenty of water throughout the day. Remember: food is medicine and nourishment, not punishment.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>😴 Rest & Recovery</h3>
+                <p>Quality sleep is when your body repairs, regenerates, and consolidates memories. Aim for 7-9 hours per night. Create a calming bedtime routine, keep your bedroom cool and dark, and limit screens before bed. Rest isn't lazy—it's essential for peak performance.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>🏥 Preventive Care</h3>
+                <p>Regular check-ups, screenings, and dental visits help catch potential issues early when they're most treatable. Listen to your body's signals, address concerns promptly, and build a relationship with healthcare providers you trust. Prevention is always better than cure.</p>
+            </div>
+        </div>
+
+        <div class="articles-section">
+            <h2>Physical Wellbeing Articles</h2>
+            <div class="articles-grid">
+                
+                <a href="../articles/physical/sleep-guide.html" class="article-card">
+                    <div class="article-image">💤</div>
+                    <div class="article-content">
+                        <h3>The Complete Guide to Better Sleep</h3>
+                        <div class="article-meta">10 min read · Physical Health</div>
+                        <p>Discover proven strategies to improve your sleep quality, establish healthy bedtime routines, and wake up feeling refreshed every morning. Learn about sleep cycles, optimal bedroom conditions, and science-backed techniques for deeper rest.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+                <a href="../articles/physical/nutrition-basics.html" class="article-card">
+                    <div class="article-image">🥗</div>
+                    <div class="article-content">
+                        <h3>Nutrition Basics: Eating for Energy and Health</h3>
+                        <div class="article-meta">12 min read · Physical Health</div>
+                        <p>Learn the fundamentals of balanced nutrition, including macronutrients, micronutrients, and how to build meals that fuel your body. Discover simple swaps, meal planning tips, and how to develop a healthy relationship with food.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+                <a href="../articles/physical/exercise-beginners.html" class="article-card">
+                    <div class="article-image">🏃‍♀️</div>
+                    <div class="article-content">
+                        <h3>Starting Your Fitness Journey: A Beginner's Guide</h3>
+                        <div class="article-meta">15 min read · Physical Health</div>
+                        <p>New to exercise? This comprehensive guide covers everything you need to know to start safely and effectively. Learn about different types of exercise, how to create a balanced routine, and tips for staying motivated on your fitness journey.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Wellbeing Hub | <a href="../index.html">Home</a> | <a href="../index.html#dimensions">All Dimensions</a></p>
+    </footer>
+
+</body>
+</html>

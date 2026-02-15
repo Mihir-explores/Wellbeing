@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environmental Wellbeing - Wellbeing Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            color: white;
+            padding: 5rem 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .content-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 20px;
+        }
+
+        .intro-text {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+
+        .intro-text h2 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro-text p {
+            color: #4a5568;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pillar-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid #a1c4fd;
+        }
+
+        .pillar-card h3 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pillar-card p {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        .articles-section {
+            margin-top: 4rem;
+        }
+
+        .articles-section h2 {
+            color: #2d3748;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-content h3 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-meta {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-content p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: #a1c4fd;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 2rem 20px;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .pillars { grid-template-columns: 1fr; }
+            .articles-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="logo">🌟 Wellbeing Hub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#dimensions">Dimensions</a></li>
+                <li><a href="../index.html#articles">Articles</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🌱 Environmental Wellbeing</h1>
+            <p>Live in harmony with nature and create spaces that nurture your soul</p>
+        </div>
+    </section>
+
+    <div class="content-section">
+        <div class="intro-text">
+            <h2>What is Environmental Wellbeing?</h2>
+            <p>Environmental wellbeing is about your relationship with the world around you—both the natural environment and the spaces you inhabit daily. It encompasses living sustainably, connecting with nature, and creating physical environments that support your health and happiness.</p>
+            
+            <p>This dimension recognizes that you don't exist in isolation from your surroundings. The air you breathe, the spaces you occupy, your connection to nature, and your impact on the planet all significantly influence your overall wellbeing. Environmental wellness means taking responsibility for your ecological footprint while also nurturing yourself through your relationship with the natural world.</p>
+            
+            <p>Research consistently shows that time in nature reduces stress, improves mood, boosts creativity, and enhances physical health. Meanwhile, cluttered, poorly designed, or toxic environments drain energy and wellbeing. By cultivating environmental wellness, you create harmony between yourself and your surroundings while contributing to a healthier planet for all.</p>
+        </div>
+
+        <h2 style="text-align: center; color: #2d3748; margin-bottom: 2rem;">The Four Pillars of Environmental Health</h2>
+
+        <div class="pillars">
+            <div class="pillar-card">
+                <h3>🌳 Connection with Nature</h3>
+                <p>Regularly spend time in natural settings—parks, forests, beaches, mountains, or even your backyard. Nature exposure reduces stress hormones, lowers blood pressure, improves mood, and enhances cognitive function. Make nature connection a regular practice, even if just 15-20 minutes daily in green spaces.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>♻️ Sustainable Living Practices</h3>
+                <p>Make choices that minimize your environmental impact—reduce consumption, recycle and compost, conserve energy and water, choose sustainable products, and reduce single-use plastics. Living sustainably isn't about perfection; it's about making conscious choices that align with planetary wellbeing.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>🏡 Creating Healthy Spaces</h3>
+                <p>Design your living and working environments to support wellbeing. This includes natural light, good air quality, comfortable temperatures, plants, organized clutter-free spaces, and aesthetics that bring you joy. Your physical environment profoundly affects your mood, energy, and productivity.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>🌍 Environmental Stewardship</h3>
+                <p>Take action to protect and restore the environment—whether through advocacy, education, conservation efforts, or supporting environmental causes. Stewardship creates purpose, connects you to something larger, and ensures a healthier planet for future generations.</p>
+            </div>
+        </div>
+
+        <div class="articles-section">
+            <h2>Environmental Wellbeing Articles</h2>
+            <div class="articles-grid">
+                
+                <a href="../articles/environmental/nature-connection.html" class="article-card">
+                    <div class="article-image">🌲</div>
+                    <div class="article-content">
+                        <h3>The Healing Power of Nature: A Science-Based Guide</h3>
+                        <div class="article-meta">11 min read · Environmental Health</div>
+                        <p>Discover the scientifically proven benefits of spending time in nature and learn practical ways to incorporate more nature into your daily life, even in urban environments.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+                <a href="../articles/environmental/sustainable-living.html" class="article-card">
+                    <div class="article-image">♻️</div>
+                    <div class="article-content">
+                        <h3>Sustainable Living Made Simple: Small Changes, Big Impact</h3>
+                        <div class="article-meta">13 min read · Environmental Health</div>
+                        <p>Learn practical, achievable steps to reduce your environmental footprint without overwhelming yourself. Discover how small daily choices add up to meaningful change for you and the planet.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+                <a href="../articles/environmental/healthy-spaces.html" class="article-card">
+                    <div class="article-image">🏡</div>
+                    <div class="article-content">
+                        <h3>Creating Spaces That Nurture: Home Design for Wellbeing</h3>
+                        <div class="article-meta">12 min read · Environmental Health</div>
+                        <p>Transform your living space into a sanctuary that supports your health and happiness. Learn about lighting, air quality, organization, and design principles that enhance wellbeing.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Wellbeing Hub | <a href="../index.html">Home</a> | <a href="../index.html#dimensions">All Dimensions</a></p>
+    </footer>
+
+</body>
+</html>

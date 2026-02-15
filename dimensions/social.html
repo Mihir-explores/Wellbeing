@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Wellbeing - Wellbeing Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: white;
+            padding: 5rem 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .content-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 20px;
+        }
+
+        .intro-text {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+
+        .intro-text h2 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro-text p {
+            color: #4a5568;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pillar-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid #ffecd2;
+        }
+
+        .pillar-card h3 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pillar-card p {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        .articles-section {
+            margin-top: 4rem;
+        }
+
+        .articles-section h2 {
+            color: #2d3748;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-content h3 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-meta {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-content p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: #fcb69f;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 2rem 20px;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .pillars { grid-template-columns: 1fr; }
+            .articles-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="logo">🌟 Wellbeing Hub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#dimensions">Dimensions</a></li>
+                <li><a href="../index.html#articles">Articles</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🤝 Social Wellbeing</h1>
+            <p>Build meaningful connections and thrive in community</p>
+        </div>
+    </section>
+
+    <div class="content-section">
+        <div class="intro-text">
+            <h2>What is Social Wellbeing?</h2>
+            <p>Social wellbeing encompasses the quality of your relationships, your sense of belonging, and your connection to community. As fundamentally social creatures, humans thrive when we feel connected, supported, and part of something larger than ourselves.</p>
+            
+            <p>This dimension includes your relationships with family, friends, romantic partners, colleagues, and community members. It's about giving and receiving support, communicating effectively, maintaining healthy boundaries, and contributing to the wellbeing of others while nurturing your own social needs.</p>
+            
+            <p>Strong social connections are among the most powerful predictors of happiness, health, and longevity. People with robust social networks live longer, recover faster from illness, experience less depression and anxiety, and report greater life satisfaction. Investing in relationships isn't selfish—it's essential for overall wellbeing.</p>
+        </div>
+
+        <h2 style="text-align: center; color: #2d3748; margin-bottom: 2rem;">The Four Pillars of Social Health</h2>
+
+        <div class="pillars">
+            <div class="pillar-card">
+                <h3>💞 Meaningful Relationships</h3>
+                <p>Cultivate deep, authentic connections with people who matter to you. Quality matters more than quantity—a few close relationships provide more wellbeing than many superficial ones. Invest time in relationships, show up for others, be vulnerable, and let yourself be truly known and loved.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>🏘️ Community Involvement</h3>
+                <p>Participate in communities that align with your values and interests—whether through volunteering, joining clubs, attending events, or supporting local initiatives. Contributing to something beyond yourself creates purpose, connection, and a sense of belonging that enriches both you and your community.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>💬 Effective Communication</h3>
+                <p>Develop skills for clear, compassionate communication including active listening, expressing needs and boundaries, giving and receiving feedback, and navigating conflict constructively. Good communication strengthens relationships, prevents misunderstandings, and helps you feel heard and understood.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>🌐 Building Support Networks</h3>
+                <p>Create and maintain a diverse support system—people you can turn to for different needs, whether emotional support, practical help, fun and laughter, or professional guidance. Having a strong network provides resilience during difficult times and amplifies joy during good ones.</p>
+            </div>
+        </div>
+
+        <div class="articles-section">
+            <h2>Social Wellbeing Articles</h2>
+            <div class="articles-grid">
+                
+                <a href="../articles/social/building-relationships.html" class="article-card">
+                    <div class="article-image">💞</div>
+                    <div class="article-content">
+                        <h3>Building Deep, Meaningful Relationships</h3>
+                        <div class="article-meta">12 min read · Social Health</div>
+                        <p>Learn how to cultivate authentic connections that enrich your life. Discover practical strategies for deepening existing relationships, making new friends, and maintaining bonds over time.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+                <a href="../articles/social/communication-skills.html" class="article-card">
+                    <div class="article-image">💬</div>
+                    <div class="article-content">
+                        <h3>Essential Communication Skills for Better Relationships</h3>
+                        <div class="article-meta">14 min read · Social Health</div>
+                        <p>Master the art of effective communication including active listening, expressing needs clearly, navigating difficult conversations, and building understanding across differences.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+                <a href="../articles/social/community-connection.html" class="article-card">
+                    <div class="article-image">🏘️</div>
+                    <div class="article-content">
+                        <h3>Finding Your Community: A Guide to Belonging</h3>
+                        <div class="article-meta">10 min read · Social Health</div>
+                        <p>Discover how to find and connect with communities that align with your values and interests. Learn practical ways to get involved, contribute meaningfully, and build lasting connections.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Wellbeing Hub | <a href="../index.html">Home</a> | <a href="../index.html#dimensions">All Dimensions</a></p>
+    </footer>
+
+</body>
+</html>

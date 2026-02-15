@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spiritual Wellbeing - Wellbeing Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: white;
+            padding: 5rem 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .content-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 20px;
+        }
+
+        .intro-text {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+
+        .intro-text h2 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro-text p {
+            color: #4a5568;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pillar-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid #a8edea;
+        }
+
+        .pillar-card h3 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pillar-card p {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        .articles-section {
+            margin-top: 4rem;
+        }
+
+        .articles-section h2 {
+            color: #2d3748;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-content h3 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-meta {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-content p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: #a8edea;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 2rem 20px;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .pillars { grid-template-columns: 1fr; }
+            .articles-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="logo">🌟 Wellbeing Hub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#dimensions">Dimensions</a></li>
+                <li><a href="../index.html#articles">Articles</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>✨ Spiritual Wellbeing</h1>
+            <p>Find meaning, connect with purpose, and nurture inner peace</p>
+        </div>
+    </section>
+
+    <div class="content-section">
+        <div class="intro-text">
+            <h2>What is Spiritual Wellbeing?</h2>
+            <p>Spiritual wellbeing is about connecting to something greater than yourself and finding meaning and purpose in life. It's not necessarily about religion—though it can be—but rather about understanding your values, living authentically, and feeling connected to the world around you.</p>
+            
+            <p>This dimension encompasses your search for meaning, your sense of purpose, your connection to nature and humanity, and your inner peace. Spiritual wellbeing helps you answer life's big questions: Who am I? Why am I here? What matters most to me? What legacy do I want to leave?</p>
+            
+            <p>When you cultivate spiritual wellness, you develop a deeper understanding of yourself and your place in the world. You find peace in uncertainty, meaning in challenges, and joy in simple moments. Spiritual practices ground you, provide perspective, and help you navigate life with grace and purpose.</p>
+        </div>
+
+        <h2 style="text-align: center; color: #2d3748; margin-bottom: 2rem;">The Four Pillars of Spiritual Health</h2>
+
+        <div class="pillars">
+            <div class="pillar-card">
+                <h3>🙏 Meditation & Reflection</h3>
+                <p>Create sacred time for quiet contemplation, prayer, or meditation. These practices help you connect with your inner self, find peace in stillness, and tap into deeper wisdom. Regular reflection allows you to process experiences, gain clarity, and align your actions with your values.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>🎯 Finding Life Purpose</h3>
+                <p>Discover and pursue what gives your life meaning. This might be creative expression, helping others, pursuing knowledge, or contributing to causes you care about. Living with purpose provides direction, motivation, and a sense that your life matters beyond daily routines.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>💎 Values Alignment</h3>
+                <p>Identify your core values and ensure your life reflects them. When your daily actions align with what truly matters to you, you experience authenticity, integrity, and inner peace. Misalignment creates internal conflict and dissatisfaction, even when external life looks successful.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>🕊️ Inner Peace Practices</h3>
+                <p>Cultivate practices that bring you tranquility and connection—whether through nature walks, creative expression, prayer, journaling, or contemplation. These practices help you find stillness amid chaos, maintain perspective during challenges, and experience gratitude for life's gifts.</p>
+            </div>
+        </div>
+
+        <div class="articles-section">
+            <h2>Spiritual Wellbeing Articles</h2>
+            <div class="articles-grid">
+                
+                <a href="../articles/spiritual/finding-purpose.html" class="article-card">
+                    <div class="article-image">🎯</div>
+                    <div class="article-content">
+                        <h3>Discovering Your Life Purpose: A Practical Guide</h3>
+                        <div class="article-meta">12 min read · Spiritual Health</div>
+                        <p>Explore practical exercises and reflections to help you discover what gives your life meaning. Learn how to identify your unique gifts, passions, and values to live with greater purpose and fulfillment.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+                <a href="../articles/spiritual/meditation-practices.html" class="article-card">
+                    <div class="article-image">🧘‍♀️</div>
+                    <div class="article-content">
+                        <h3>Spiritual Meditation Practices for Inner Peace</h3>
+                        <div class="article-meta">10 min read · Spiritual Health</div>
+                        <p>Discover various meditation and contemplative practices from different spiritual traditions. Find approaches that resonate with you and learn how to create a sustainable spiritual practice.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+                <a href="../articles/spiritual/values-alignment.html" class="article-card">
+                    <div class="article-image">💎</div>
+                    <div class="article-content">
+                        <h3>Living in Alignment with Your Values</h3>
+                        <div class="article-meta">11 min read · Spiritual Health</div>
+                        <p>Learn how to identify your core values and ensure your daily life reflects what truly matters to you. Discover the peace and authenticity that comes from living with integrity and purpose.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Wellbeing Hub | <a href="../index.html">Home</a> | <a href="../index.html#dimensions">All Dimensions</a></p>
+    </footer>
+
+</body>
+</html>

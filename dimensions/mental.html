@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Wellbeing - Wellbeing Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            color: white;
+            padding: 5rem 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .content-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 20px;
+        }
+
+        .intro-text {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 3rem;
+        }
+
+        .intro-text h2 {
+            color: #2d3748;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro-text p {
+            color: #4a5568;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pillar-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid #30cfd0;
+        }
+
+        .pillar-card h3 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pillar-card p {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        .articles-section {
+            margin-top: 4rem;
+        }
+
+        .articles-section h2 {
+            color: #2d3748;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-content h3 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-meta {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-content p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: #30cfd0;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 2rem 20px;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .pillars { grid-template-columns: 1fr; }
+            .articles-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="../index.html" class="logo">🌟 Wellbeing Hub</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#dimensions">Dimensions</a></li>
+                <li><a href="../index.html#articles">Articles</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🧠 Mental Wellbeing</h1>
+            <p>Cultivate clarity, manage stress, and build lasting mental resilience</p>
+        </div>
+    </section>
+
+    <div class="content-section">
+        <div class="intro-text">
+            <h2>What is Mental Wellbeing?</h2>
+            <p>Mental wellbeing is the foundation of how you think, feel, and navigate life's challenges. It encompasses your cognitive health, emotional regulation, stress management, and ability to maintain clarity and focus in a demanding world.</p>
+            
+            <p>A healthy mind isn't just about the absence of mental illness—it's about thriving mentally, staying present, managing stress effectively, and maintaining the cognitive flexibility to adapt to life's changes. Mental wellbeing allows you to process information, make decisions, solve problems, and maintain perspective even during difficult times.</p>
+            
+            <p>In our fast-paced, always-connected world, protecting and nurturing your mental health has never been more important. By developing practices that support mental clarity, you create a solid foundation for success, happiness, and resilience in all areas of life.</p>
+        </div>
+
+        <h2 style="text-align: center; color: #2d3748; margin-bottom: 2rem;">The Four Pillars of Mental Health</h2>
+
+        <div class="pillars">
+            <div class="pillar-card">
+                <h3>🧘 Mindfulness & Presence</h3>
+                <p>Practice being fully present in the moment without judgment. Mindfulness meditation, breathing exercises, and present-moment awareness help reduce anxiety, improve focus, and create mental space between stimulus and response. Even 5-10 minutes daily can transform your mental clarity.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>😌 Stress Management</h3>
+                <p>Develop healthy coping strategies for life's pressures. This includes identifying stress triggers, setting boundaries, practicing relaxation techniques, and building resilience. Chronic stress damages mental and physical health—learning to manage it is essential for long-term wellbeing.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>📚 Continuous Learning</h3>
+                <p>Keep your mind active and engaged through learning, curiosity, and intellectual challenges. Reading, puzzles, learning new skills, and exposing yourself to new ideas all support cognitive health, neuroplasticity, and mental agility as you age.</p>
+            </div>
+
+            <div class="pillar-card">
+                <h3>💪 Mental Resilience</h3>
+                <p>Build the ability to bounce back from setbacks, adapt to change, and maintain perspective during difficult times. Resilience isn't about avoiding challenges—it's about developing the mental strength and flexibility to navigate them effectively and emerge stronger.</p>
+            </div>
+        </div>
+
+        <div class="articles-section">
+            <h2>Mental Wellbeing Articles</h2>
+            <div class="articles-grid">
+                
+                <a href="../articles/mental/meditation-beginners.html" class="article-card">
+                    <div class="article-image">🧘</div>
+                    <div class="article-content">
+                        <h3>Meditation for Beginners: 5-Minute Daily Practice</h3>
+                        <div class="article-meta">8 min read · Mental Health</div>
+                        <p>Learn simple, effective meditation techniques you can practice anywhere. Discover how just five minutes a day can reduce stress, improve focus, and bring more calm and clarity to your life.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+                <a href="../articles/mental/stress-management.html" class="article-card">
+                    <div class="article-image">😌</div>
+                    <div class="article-content">
+                        <h3>Stress Management: Practical Techniques That Work</h3>
+                        <div class="article-meta">12 min read · Mental Health</div>
+                        <p>Discover evidence-based strategies for managing stress in daily life. Learn to identify your stress triggers, develop healthy coping mechanisms, and build resilience against life's pressures.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+                <a href="../articles/mental/building-focus.html" class="article-card">
+                    <div class="article-image">🎯</div>
+                    <div class="article-content">
+                        <h3>Building Laser Focus in a Distracted World</h3>
+                        <div class="article-meta">10 min read · Mental Health</div>
+                        <p>Master the art of deep focus and concentration. Learn practical strategies to minimize distractions, improve attention span, and accomplish more in less time while maintaining mental clarity.</p>
+                        <span class="read-more">Read Full Article →</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Wellbeing Hub | <a href="../index.html">Home</a> | <a href="../index.html#dimensions">All Dimensions</a></p>
+    </footer>
+
+</body>
+</html>

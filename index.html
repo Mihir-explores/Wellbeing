@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellbeing Hub - Your Journey to Holistic Wellness</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Dimensions Section */
+        .dimensions-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #718096;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .dimensions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .dimension-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .dimension-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .dimension-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .dimension-card h3 {
+            font-size: 1.8rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .dimension-card .subtitle {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .dimension-card p {
+            color: #718096;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .dimension-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .dimension-card li {
+            color: #4a5568;
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .dimension-card li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .dimension-card.physical { border-top: 5px solid #fa709a; }
+        .dimension-card.mental { border-top: 5px solid #30cfd0; }
+        .dimension-card.spiritual { border-top: 5px solid #a8edea; }
+        .dimension-card.emotional { border-top: 5px solid #ff9a9e; }
+        .dimension-card.social { border-top: 5px solid #ffecd2; }
+        .dimension-card.environmental { border-top: 5px solid #a1c4fd; }
+
+        /* Featured Articles */
+        .featured-section {
+            background: #f7fafc;
+            padding: 5rem 20px;
+        }
+
+        .featured-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-category {
+            color: #667eea;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-card h3 {
+            font-size: 1.4rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .article-card p {
+            color: #718096;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .read-more {
+            color: #667eea;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 3rem 20px 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #4a5568;
+            color: #a0aec0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1.1rem; }
+            .dimensions-grid { grid-template-columns: 1fr; }
+            .articles-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">🌟 Wellbeing Hub</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#dimensions">Dimensions</a></li>
+                <li><a href="#articles">Articles</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Your Wellbeing Journey</h1>
+            <p>Discover holistic wellness through six interconnected dimensions of health. Build balance, find peace, and thrive in every aspect of your life.</p>
+            <a href="#dimensions" class="cta-button">Explore Dimensions</a>
+        </div>
+    </section>
+
+    <section class="dimensions-section" id="dimensions">
+        <div class="section-header">
+            <h2>Six Dimensions of Wellbeing</h2>
+            <p>True wellness comes from nurturing all aspects of yourself. Explore each dimension to create a balanced, fulfilling life.</p>
+        </div>
+
+        <div class="dimensions-grid">
+            <a href="./dimensions/physical.html" class="dimension-card physical">
+                <span class="dimension-icon">💪</span>
+                <div class="subtitle">Physical Wellbeing</div>
+                <h3>Physical Health</h3>
+                <p>Your body is your temple. Physical wellbeing encompasses how you care for your body through movement, nutrition, rest, and preventive care.</p>
+                <ul>
+                    <li>Regular exercise and movement</li>
+                    <li>Balanced, nutritious eating</li>
+                    <li>Quality sleep and recovery</li>
+                    <li>Preventive healthcare</li>
+                </ul>
+            </a>
+
+            <a href="./dimensions/mental.html" class="dimension-card mental">
+                <span class="dimension-icon">🧠</span>
+                <div class="subtitle">Mental Wellbeing</div>
+                <h3>Mental Clarity</h3>
+                <p>A healthy mind is the foundation of a fulfilling life. Mental wellbeing includes managing stress, staying present, and cultivating cognitive health.</p>
+                <ul>
+                    <li>Mindfulness and meditation</li>
+                    <li>Stress management techniques</li>
+                    <li>Continuous learning and growth</li>
+                    <li>Mental resilience building</li>
+                </ul>
+            </a>
+
+            <a href="./dimensions/spiritual.html" class="dimension-card spiritual">
+                <span class="dimension-icon">✨</span>
+                <div class="subtitle">Spiritual Wellbeing</div>
+                <h3>Spiritual Connection</h3>
+                <p>Find meaning and purpose beyond the material world. Spiritual wellbeing connects you to something greater than yourself.</p>
+                <ul>
+                    <li>Meditation and reflection</li>
+                    <li>Finding life purpose</li>
+                    <li>Values alignment</li>
+                    <li>Inner peace practices</li>
+                </ul>
+            </a>
+
+            <a href="./dimensions/emotional.html" class="dimension-card emotional">
+                <span class="dimension-icon">❤️</span>
+                <div class="subtitle">Emotional Wellbeing</div>
+                <h3>Emotional Balance</h3>
+                <p>Understanding and managing your emotions leads to greater happiness and resilience. Emotional wellbeing is about feeling, processing, and expressing healthily.</p>
+                <ul>
+                    <li>Emotional awareness</li>
+                    <li>Healthy expression of feelings</li>
+                    <li>Building resilience</li>
+                    <li>Cultivating joy and gratitude</li>
+                </ul>
+            </a>
+
+            <a href="./dimensions/social.html" class="dimension-card social">
+                <span class="dimension-icon">🤝</span>
+                <div class="subtitle">Social Wellbeing</div>
+                <h3>Social Connection</h3>
+                <p>Humans are social beings. Social wellbeing involves building meaningful relationships, contributing to community, and fostering belonging.</p>
+                <ul>
+                    <li>Meaningful relationships</li>
+                    <li>Community involvement</li>
+                    <li>Effective communication</li>
+                    <li>Building support networks</li>
+                </ul>
+            </a>
+
+            <a href="./dimensions/environmental.html" class="dimension-card environmental">
+                <span class="dimension-icon">🌱</span>
+                <div class="subtitle">Environmental Wellbeing</div>
+                <h3>Environmental Harmony</h3>
+                <p>Your environment shapes your wellbeing. Environmental wellness means living in harmony with nature and creating spaces that nurture you.</p>
+                <ul>
+                    <li>Connection with nature</li>
+                    <li>Sustainable living practices</li>
+                    <li>Creating healthy spaces</li>
+                    <li>Environmental stewardship</li>
+                </ul>
+            </a>
+        </div>
+    </section>
+
+    <section class="featured-section" id="articles">
+        <div class="featured-container">
+            <div class="section-header">
+                <h2>Featured Articles</h2>
+                <p>Expert insights and practical guidance for your wellness journey</p>
+            </div>
+
+            <div class="articles-grid">
+                <a href="./articles/physical/sleep-guide.html" class="article-card">
+                    <div class="article-image">💤</div>
+                    <div class="article-content">
+                        <div class="article-category">Physical</div>
+                        <h3>The Complete Guide to Better Sleep</h3>
+                        <p>Discover proven strategies to improve your sleep quality, establish healthy bedtime routines, and wake up feeling refreshed every morning.</p>
+                        <span class="read-more">Read More →</span>
+                    </div>
+                </a>
+
+                <a href="./articles/mental/meditation-beginners.html" class="article-card">
+                    <div class="article-image">🧘</div>
+                    <div class="article-content">
+                        <div class="article-category">Mental</div>
+                        <h3>Meditation for Beginners: 5-Minute Daily Practice</h3>
+                        <p>Learn simple meditation techniques you can practice anywhere. Reduce stress and find calm in just five minutes a day.</p>
+                        <span class="read-more">Read More →</span>
+                    </div>
+                </a>
+
+                <a href="./articles/emotional/understanding-emotions.html" class="article-card">
+                    <div class="article-image">💝</div>
+                    <div class="article-content">
+                        <div class="article-category">Emotional</div>
+                        <h3>Understanding Your Emotions: A Practical Guide</h3>
+                        <p>Learn to recognize, process, and balance your emotions for better mental health and stronger relationships.</p>
+                        <span class="read-more">Read More →</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Wellbeing Hub</h4>
+                <p>Your trusted resource for holistic wellness, providing evidence-based insights across all dimensions of wellbeing.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#dimensions">Dimensions</a></li>
+                    <li><a href="#articles">Articles</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Explore Dimensions</h4>
+                <ul>
+                    <li><a href="./dimensions/physical.html">Physical Wellbeing</a></li>
+                    <li><a href="./dimensions/mental.html">Mental Wellbeing</a></li>
+                    <li><a href="./dimensions/spiritual.html">Spiritual Wellbeing</a></li>
+                    <li><a href="./dimensions/emotional.html">Emotional Wellbeing</a></li>
+                    <li><a href="./dimensions/social.html">Social Wellbeing</a></li>
+                    <li><a href="./dimensions/environmental.html">Environmental Wellbeing</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Wellbeing Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
